@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: #0A0E17;
+    color: #FAF7F0;
+    overflow-x: hidden;
+    overflow-y: visible;
+    min-height: 100vh;
+  }
+
+  /* Custom luxury scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0A0E17;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #C6A75E;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #E6D399;
+  }
+}
+
+/* Glassmorphism surfaces */
+.glass-panel {
+  background: rgba(31, 42, 68, 0.45);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(198, 167, 94, 0.2);
+}
+
+.glass-panel-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.glass-panel-hover:hover {
+  background: rgba(31, 42, 68, 0.7);
+  border-color: rgba(198, 167, 94, 0.5);
+  box-shadow: 0 10px 30px -10px rgba(198, 167, 94, 0.2);
+}
+
+.glass-card-light {
+  background: rgba(250, 247, 240, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(198, 167, 94, 0.3);
+}
+
+/* Subtle luxury grain */
+.bg-grain {
+  background-image: radial-gradient(rgba(198, 167, 94, 0.07) 1px, transparent 0);
+  background-size: 28px 28px;
+}
+
+/* Shimmer border */
+.gold-gradient-border {
+  border-image: linear-gradient(to right, #C6A75E, rgba(198, 167, 94, 0.1), #C6A75E) 1;
+}
+
+/* Glowing text */
+.text-glow-gold {
+  text-shadow: 0 0 20px rgba(198, 167, 94, 0.4);
+}
+
+/* Reduced motion respect */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
